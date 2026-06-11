@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPPI GAMES</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <img src="assets/logo.png" alt="Logo UPPI" class="header-logo">
+            <h1>UPPI <span>GAMES</span></h1>
+        </div>
+
+        <div class="header-actions">
+            <div id="vista-invitado" class="auth-buttons">
+                <button id="btn-abrir-login" class="btn-login-outline">Iniciar Sesión</button>
+                <button id="btn-abrir-registro" class="btn-registro-solid">Registrarse</button>
+            </div>
+
+            <div id="vista-usuario" style="display: none; align-items: center; gap: 20px;">
+                <i class="fa-solid fa-bell bell-icon"></i>
+                <div class="user-profile">
+                    <div class="user-info">
+                        <span class="user-name" id="perfil-nombre"></span>
+                        <span class="user-coins" id="perfil-monedas" onclick="abrirTienda()">0 Monedas</span>
+                    </div>
+                    <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Invitado" alt="Perfil" class="avatar-img"
+                        id="avatar-header" style="cursor: pointer;" onclick="abrirModalAvatar()">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar-left">
+            <div class="level-card" id="sidebar-perfil" style="display: none;">
+                <span class="badge-yellow" id="sidebar-rango">RANGO NOVATO</span>
+                <h3 id="sidebar-nickname" style="color: white; margin-top: 10px;">Cargando...</h3>
+                <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Invitado" alt="Avatar" class="avatar-large"
+                    id="avatar-sidebar" style="cursor: pointer;" onclick="abrirModalAvatar()">
+
+                <div class="xp-wrapper" style="margin-top: 15px;">
+                    <div class="xp-info">
+                        <span id="xp-actual">0 XP</span>
+                        <span id="xp-siguiente">/ 1000 XP</span>
+                    </div>
+                    <div class="xp-bar-bg">
+                        <div class="xp-bar-fill" id="xp-barra-progreso" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="main-menu">
+                <ul>
+                    <li><a href="#" onclick="abrirClasificacion()"><i class="fa-solid fa-trophy"
+                                style="color: #fbbf24;"></i> Clasificación Global</a></li>
+                    <li><a href="#" onclick="mostrarFavoritos()"><i class="fa-solid fa-heart"
+                                style="color: #10b981;"></i> Mis Favoritos</a></li>
+                    <li><a href="#" onclick="abrirConfiguracion()"><i class="fa-solid fa-sliders"
+                                style="color: #9ca3af;"></i> Configuración</a></li>
+
+                    <li id="menu-logout" style="display: none;">
+                        <a href="#" onclick="cerrarSesion()" class="text-red"><i
+                                class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión</a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content-center">
+
+            <section class="featured-banner" id="banner-promocional">
+                <div class="banner-text">
+                    <span class="badge-transparent" id="banner-etiqueta"></span>
+                    <h2 id="banner-titulo"></h2>
+                    <p id="banner-desc"></p>
+                </div>
+            </section>
+
+            <nav class="game-tabs">
+                <button class="tab-btn active" id="tab-todos" onclick="mostrarTodosJuegos()">Todos</button>
+                <button class="tab-btn" id="tab-favoritos" style="display: none;">Favoritos <span
+                        class="heart-icon"></span></button>
+            </nav>
+
+            <section class="games-grid">
+                <article class="game-card active-card">
+                    <i class="fa-solid fa-heart fav-icon"></i>
+                    <img src="assets/PacMan.jpg" alt="Portada de Pacman" class="game-cover">
+                    <div class="game-details">
+                        <h3>UPPI PacMan</h3>
+                        <p>Arcade Clásico</p>
+                        <div class="card-actions">
+                            <a href="games/pacman/index.html" class="btn-play">JUGAR</a>
+                            <a href="#" class="btn-details">Ver Detalles</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="game-card">
+                    <i class="fa-regular fa-heart fav-icon"></i>
+                    <img src="assets/snake.jpg" alt="Portada de Snake Coffee" class="game-cover">
+                    <div class="game-details">
+                        <h3>SNAKE COFFEE</h3>
+                        <p>Estrategia</p>
+                        <div class="card-actions">
+                            <a href="games/snake/index.html" class="btn-play">JUGAR</a>
+                            <a href="#" class="btn-details">Ver Detalles</a>
+                        </div>
+                    </div>
+                </article>
+            </section>
+        </main>
+
+        <aside class="sidebar-right">
+
+            <div id="widgets-privados" style="display: none;">
+                <section class="invite-card">
+                    <h3>¡Invita y Gana!</h3>
+                    <p>Gana 1000 pts por cada amigo.</p>
+                    <div class="code-box" id="codigo-invitacion">CARGANDO...</div>
+                    <button>Copiar Código</button>
+                </section>
+
+                <section class="reward-widget">
+                    <h3>Recompensa Diaria</h3>
+                    <div class="reward-bar"></div>
+                </section>
+
+                <section class="friends-widget">
+                    <div class="friends-header">
+                        <h3>Amigos</h3>
+                        <button class="btn-add"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <ul class="friends-list">
+                        <li style="color: gray; font-size: 14px;">Aún no tienes amigos agregados.</li>
+                    </ul>
+                </section>
+            </div>
+
+            <section class="news-widget">
+                <h3>Últimas Noticias</h3>
+                <ul class="news-list">
+                    <li><i class="fa-solid fa-caret-right"></i> JuanPerez es Nivel 14</li>
+                    <li><i class="fa-solid fa-caret-right"></i> Récord en Snake: 9500</li>
+                </ul>
+            </section>
+
+            <button class="chat-float-btn"><i class="fa-solid fa-comment-dots"></i></button>
+        </aside>
+    </div>
+    <div id="modal-registro" class="modal-overlay">
+        <div class="modal-content">
+            <button class="btn-cerrar-modal" id="btn-cerrar-registro">&times;</button>
+            <h2>Crear Cuenta</h2>
+            <p>Únete a UPPI GAMES y guarda tus puntajes</p>
+
+            <form id="form-registro">
+                <div class="form-group">
+                    <label>Nickname</label>
+                    <input type="text" id="reg-nickname" required placeholder="Ejemplo: OnePlayer">
+                </div>
+                <div class="form-group">
+                    <label>Correo Institucional</label>
+                    <input type="email" id="reg-correo" required placeholder="u26189281@utp.edu.pe">
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="reg-password" required placeholder="********">
+                </div>
+
+                <button type="submit" class="btn-submit" id="btn-submit-registro">REGISTRARME</button>
+                <p class="mensaje-error" id="msg-error-registro"></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-login" class="modal-overlay">
+        <div class="modal-content">
+            <button class="btn-cerrar-modal" id="btn-cerrar-login">&times;</button>
+            <h2>Iniciar Sesión</h2>
+            <p>Ingresa a tu cuenta para guardar tus récords y monedas</p>
+
+            <form id="form-login">
+                <div class="form-group">
+                    <label>Correo Institucional</label>
+                    <input type="email" id="login-correo" required placeholder="u26189281@utp.edu.pe">
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="login-password" required placeholder="********">
+                </div>
+
+                <button type="submit" class="btn-submit" id="btn-submit-login">INICIAR SESIÓN</button>
+                <p class="mensaje-error" id="msg-error-login"></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-avatar" class="modal-overlay">
+        <div class="modal-content" style="max-width: 550px;">
+            <button class="btn-cerrar-modal" onclick="cerrarModalAvatar()">&times;</button>
+            <h2>Tu Avatar</h2>
+            <p>Elige un personaje o sube tu propia imagen</p>
+
+            <div class="avatar-grid">
+                <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Felix" class="avatar-option"
+                    onclick="seleccionarAvatar(this)">
+                <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Aneka" class="avatar-option"
+                    onclick="seleccionarAvatar(this)">
+                <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Jasper" class="avatar-option"
+                    onclick="seleccionarAvatar(this)">
+            </div>
+
+            <div class="upload-section">
+                <label style="display: block; margin-bottom: 10px; color: white;">O sube tu propia foto:</label>
+                <input type="file" id="input-foto-local" accept="image/png, image/jpeg"
+                    style="color: white; margin-bottom: 20px;">
+            </div>
+
+            <button class="btn-submit" onclick="guardarAvatar()">ACTUALIZAR AVATAR</button>
+        </div>
+    </div>
+
+    <div id="modal-tienda" class="modal-overlay">
+        <div class="modal-content" style="max-width: 700px;">
+            <button class="btn-cerrar-modal" onclick="cerrarTienda()">&times;</button>
+            <h2>Tienda UPPI</h2>
+            <p>Canjea tus monedas por recompensas exclusivas</p>
+
+            <div class="tienda-grid">
+                <article class="tienda-card">
+                    <div class="tienda-icon" style="background: #3b82f6;"><i class="fa-solid fa-robot"></i></div>
+                    <h3>Avatar Premium (Robot)</h3>
+                    <p>Desbloquea este avatar exclusivo para tu perfil.</p>
+                    <button class="btn-comprar" onclick="comprarArticulo('Avatar Robot', 500)">
+                        <i class="fa-solid fa-coins"></i> 500
+                    </button>
+                </article>
+
+                <article class="tienda-card">
+                    <div class="tienda-icon" style="background: #fbbf24; color: #000;"><i class="fa-solid fa-crown"></i>
+                    </div>
+                    <h3>Marco VIP Dorado</h3>
+                    <p>Resalta tu foto de perfil con un borde brillante.</p>
+                    <button class="btn-comprar" onclick="comprarArticulo('Marco VIP Dorado', 1200)">
+                        <i class="fa-solid fa-coins"></i> 1200
+                    </button>
+                </article>
+
+                <article class="tienda-card">
+                    <div class="tienda-icon" style="background: #ef4444;"><i class="fa-solid fa-ticket"></i></div>
+                    <h3>Pase de Torneo</h3>
+                    <p>Entrada oficial para el próximo torneo de PacMan.</p>
+                    <button class="btn-comprar" onclick="comprarArticulo('Pase de Torneo', 2500)">
+                        <i class="fa-solid fa-coins"></i> 2500
+                    </button>
+                </article>
+            </div>
+
+            <p class="mensaje-error" id="msg-tienda"></p>
+        </div>
+    </div>
+
+    <div id="modal-clasificacion" class="modal-overlay">
+        <div class="modal-content" style="max-width: 600px;">
+            <button class="btn-cerrar-modal" onclick="cerrarClasificacion()">&times;</button>
+            <h2><i class="fa-solid fa-trophy" style="color: #fbbf24;"></i> Top Global</h2>
+            <p>Los mejores jugadores de la plataforma</p>
+
+            <div class="leaderboard-container">
+                <ul id="lista-clasificacion" class="leaderboard-list">
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-configuracion" class="modal-overlay">
+        <div class="modal-content config-modal">
+            <button class="btn-cerrar-modal" id="btn-cerrar-config">&times;</button>
+            <h2>Configuración del Portal</h2>
+            <p>Personaliza tu experiencia de juego</p>
+
+            <div class="config-options">
+                <div class="config-item">
+                    <div class="config-info">
+                        <h3><i class="fa-solid fa-moon"></i> Modo Súper Oscuro</h3>
+                        <p>Aumenta el contraste y apaga las luces de fondo</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-oscuro">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="config-item">
+                    <div class="config-info">
+                        <h3><i class="fa-solid fa-volume-high"></i> Efectos de Sonido</h3>
+                        <p>Sonido en clics y notificaciones de interfaz</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-sonido" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="config-item">
+                    <div class="config-info">
+                        <h3><i class="fa-solid fa-user-ninja"></i> Modo Incógnito</h3>
+                        <p>Oculta temporalmente tu presencia en la sala</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-incognito">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
