@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>UPPIMAN</title>
+    <link rel="stylesheet" href="design/style.css" />
+    
+    <script src="source/Data.js"></script>
+    <script src="source/Display.js"></script>
+    <script src="source/Food.js"></script>
+    <script src="source/Fruit.js"></script>
+    <script src="source/Blob.js"></script>
+    <script src="source/HighScores.js"></script>
+    
+    <script src="source/board/Board.js"></script>
+    <script src="source/board/Canvas.js"></script>
+    <script src="source/board/BoardCanvas.js"></script>
+    <script src="source/board/GameCanvas.js"></script>
+    
+    <script src="source/score/ScoreBlob.js"></script>
+    <script src="source/score/Score.js"></script>
+    
+    <script src="source/ghosts/Ghosts.js"></script>
+    <script src="source/ghosts/Ghost.js"></script>
+    <script src="source/ghosts/Blinky.js"></script>
+    <script src="source/ghosts/Clyde.js"></script>
+    <script src="source/ghosts/Inky.js"></script>
+    <script src="source/ghosts/Pinky.js"></script>
+    
+    <script src="source/animations/Animations.js"></script>
+    <script src="source/animations/Animation.js"></script>
+    <script src="source/animations/DeathAnimation.js"></script>
+    <script src="source/animations/EndLevelAnimation.js"></script>
+    <script src="source/animations/FruitScoreAnimation.js"></script>
+    <script src="source/animations/GameOverAnimation.js"></script>
+    <script src="source/animations/GhostScoreAnimation.js"></script>
+    <script src="source/animations/NewLevelAnimation.js"></script>
+    <script src="source/animations/PausedAnimation.js"></script>
+    <script src="source/animations/ReadyAnimation.js"></script>
+    
+    <script src="source/demo/Demo.js"></script>
+    <script src="source/demo/DemoData.js"></script>
+    <script src="source/demo/BigBlob.js"></script>
+    <script src="source/demo/DemoBlob.js"></script>
+    <script src="source/demo/DemoFood.js"></script>
+    <script src="source/demo/DemoGhost.js"></script>
+    
+    <script src="source/Init.js"></script>
+    
+    <script src="utils/Sounds.js"></script>
+    <script src="utils/Storage.js"></script>
+    <script src="utils/Utils.js"></script>
+</head>
+
+<body>
+    <a href="../../index.html" style="position: absolute; top: 20px; left: 20px; background: #10b981; color: #000; padding: 10px 20px; text-decoration: none; border-radius: 8px; font-weight: bold; font-family: 'Outfit', sans-serif; z-index: 9999; box-shadow: 0 4px 10px rgba(0,0,0,0.5); transition: 0.3s;">
+        ⬅ Volver al Portal
+    </a>
+
+    <div id="container" class="mainScreen">
+        <canvas class="board"></canvas>
+        <canvas class="game"></canvas>
+        <canvas class="screen"></canvas>
+        
+        <div class="main display">
+            <ul>
+                <li><a href="#" data-action="play"><u>C</u>omienza el juego</a></li>
+                <li><a href="#" data-action="highScores"><u>M</u>ejores puntajes</a></li>
+                <li><a href="#" data-action="help"><u>I</u>ndicaciones</a></li>
+            </ul>
+            <div class="audio" data-action="sound">
+                <div class="waves">
+                    <div></div><div></div>
+                    <div></div><div></div>
+                </div>
+                <div class="triangle"></div>
+                <div class="box"></div>
+            </div>
+        </div>
+        
+        <div class="input display">
+            <h2>Fin del Juego</h2>
+            <p><u>I</u>nserta tu Nombre:</p>
+            <input type="text" />
+            <a href="#" data-action="save">Ok</a>
+            <a class="restart" href="#" data-action="mainScreen"><u>N</u>uevo Juego</a>
+        </div>
+        
+        <div class="high display">
+            <h2>Puntajes</h2>
+            <div class="scores"></div>
+            <div class="none">No hay puntuaciones disponibles</div>
+            <a class="restore" href="#" data-action="restore"><u>R</u>einiciar</a>
+            <a class="back" href="#" data-action="mainScreen"><u>A</u>tras</a>
+        </div>
+        
+        <div class="controls display">
+            <h1>Controles</h1>
+            <ol>
+                <li><span>Utilice las flechas o las teclas (WASD) para mover a PacMan.</span></li>
+                <li><span>La tecla P pausarán el juego.</span></li>
+                <li><span>M activará o desactivará el sonido.</span></li>
+                <li><span>Y Sobretodo Diviertete y disfruta el juego  </span></li>
+            </ol>
+            <a href="#" data-action="mainScreen"><u>A</u>tras</a>
+        </div>
+    </div>
+</body>
+</html>

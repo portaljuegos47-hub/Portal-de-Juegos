@@ -1,0 +1,108 @@
+body {
+    background: url('fondo.jpg') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'VT323', monospace;
+}
+
+#titulo {
+    color: #000000;
+    text-shadow: 2px 2px 4px #ffffff;
+    font-family: 'Fredoka One', cursive;
+}
+
+canvas {
+    background-color: rgb(48, 220, 48);
+    border: 1px solid #4B2E22;
+}
+
+#score {
+    margin-bottom: 5px;
+    top: 20px;
+    color: #F3E9D2;
+    font-size: 17px;
+}
+
+#bienvenida {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    font-size: 1.4rem;
+    text-align: center;
+}
+
+#coffe-modal {
+    background: url('https://www.transparenttextures.com/patterns/wood-pattern.png'), #5d4037;
+}
+
+#bienvenida button{
+    background-color: #efebe9;
+    border: none;
+    color: rgb(0, 0, 0);
+    font-size: 1rem;
+    padding: 10px 25px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 11px;
+}
+
+#bienvenida button:hover {
+    background-color: #ffb74d;
+}
+
+#gameover {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    display: none;
+    font-size: 1.4rem;
+} 
+
+.modal-content {
+    background: url('https://www.transparenttextures.com/patterns/wood-pattern.png'), #5d4037;
+    color: #fff;
+    padding: 25px 40px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+    animation: popUp 0.3s ease;
+}
+
+#gameover p {
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+}
+
+/*#gameover  {
+    text-shadow: 2px 2px 4px whitesmoke;
+}*/
+
+#gameover button {
+    background-color: #efebe9;
+    border: none;
+    color: rgb(0, 0, 0);
+    font-size: 20px;
+    padding: 10px 25px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 11px;
+}
+
+#gameover button:hover {
+    background-color: #ffb74d;
+}
+
+/* Animación sutil de entrada */
+@keyframes popUp {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
